@@ -1,0 +1,773 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>بطاقة تهنئة | عيد الأضحى المبارك | مدينة الملك سلمان الطبية</title>
+  <meta name="description" content="أنشئ بطاقة تهنئة احترافية بمناسبة عيد الأضحى المبارك وموسم الحج من مدينة الملك سلمان الطبية" />
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="بطاقة تهنئة | عيد الأضحى المبارك | مدينة الملك سلمان الطبية" />
+  <meta property="og:description" content="أنشئ بطاقة تهنئة احترافية بمناسبة عيد الأضحى المبارك وموسم الحج من مدينة الملك سلمان الطبية" />
+  <meta property="og:image" content="images/template.jpg.jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="بطاقة تهنئة | عيد الأضحى المبارك | مدينة الملك سلمان الطبية" />
+  <meta name="twitter:description" content="أنشئ بطاقة تهنئة احترافية بمناسبة عيد الأضحى المبارك وموسم الحج من مدينة الملك سلمان الطبية" />
+  <meta name="twitter:image" content="images/template.jpg.jpeg" />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/x-icon" href="images/win_logo.ico" />
+  <link rel="icon" type="image/png" href="images/win_logo.png" />
+  <link rel="apple-touch-icon" href="images/win_logo.png" />
+
+  <!-- LogSnag Web SDK -->
+  <script async="true" src="https://cdn.logsnag.com/web/ls.js"></script>
+  <script>
+    window.lsq = window.lsq || [];
+    window.ls = window.ls || ((...args) => window.lsq.push(args));
+    window.ls("setConfig", "83db044cd037195bebbd4dd13eb6e0aa", "web-site");
+  </script>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            cairo: ['Cairo', 'sans-serif'],
+            tajawal: ['Tajawal', 'sans-serif'],
+          },
+          colors: {
+            primary: '#4B6E8C',
+            'primary-dark': '#0C2342',
+            'primary-light': '#6B8EA8',
+            accent: '#3A5A74',
+            gold: '#0C2342',
+            'gold-light': '#4B6E8C',
+            'bg-deco': '#E5ECEF',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* ========== BASE ========== */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      overflow-x: hidden;
+      background: #E5ECEF;
+    }
+
+    /* ========== SPLASH SCREEN ========== */
+    #splash {
+      position: fixed; inset: 0; z-index: 9999;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      background: linear-gradient(135deg, #0C2342 0%, #4B6E8C 50%, #3A5A74 100%);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    #splash.hide {
+      opacity: 0;
+      transform: scale(1.1);
+      pointer-events: none;
+    }
+
+  .splash-icon {
+      width: 120px; height: 120px;
+      animation: splashPulse 1.5s ease-in-out infinite;
+    }
+    @keyframes splashPulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.08); opacity: 0.85; }
+    }
+
+    .splash-text {
+      color: white; font-size: 1.8rem; font-weight: 700;
+      margin-top: 1.5rem; opacity: 0;
+      animation: fadeUp 0.8s 0.5s ease forwards;
+    }
+    .splash-subtext {
+      color: rgba(255,255,255,0.75); font-size: 1rem;
+      margin-top: 0.5rem; opacity: 0;
+      animation: fadeUp 0.8s 0.9s ease forwards;
+    }
+
+    .splash-loader {
+      width: 200px; height: 3px;
+      background: rgba(255,255,255,0.2);
+      border-radius: 4px; margin-top: 2rem;
+      overflow: hidden; opacity: 0;
+      animation: fadeUp 0.6s 1.2s ease forwards;
+    }
+    .splash-loader-bar {
+      width: 0; height: 100%;
+      background: linear-gradient(90deg, #4B6E8C, #fff);
+      border-radius: 4px;
+      animation: loadBar 2s 1.4s ease forwards;
+    }
+    @keyframes loadBar {
+      0% { width: 0; }
+      100% { width: 100%; }
+    }
+
+    /* ========== PARTICLES ========== */
+    .particle {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      animation: floatParticle linear infinite;
+    }
+    @keyframes floatParticle {
+      0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+      10% { opacity: 1; }
+      90% { opacity: 1; }
+      100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+    }
+
+    /* ========== COMMON KEYFRAMES ========== */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(25px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes slideInRight {
+      from { opacity: 0; transform: translateX(60px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes slideInLeft {
+      from { opacity: 0; transform: translateX(-60px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes scaleIn {
+      from { opacity: 0; transform: scale(0.8); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    @keyframes shimmer {
+      0% { background-position: -200% center; }
+      100% { background-position: 200% center; }
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    @keyframes gentleSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* ========== ANIMATED ELEMENTS ========== */
+    .anim-fade-up {
+      opacity: 0;
+      animation: fadeUp 0.8s ease forwards;
+    }
+    .anim-slide-right {
+      opacity: 0;
+      animation: slideInRight 0.8s ease forwards;
+    }
+    .anim-slide-left {
+      opacity: 0;
+      animation: slideInLeft 0.8s ease forwards;
+    }
+    .anim-scale-in {
+      opacity: 0;
+      animation: scaleIn 0.7s ease forwards;
+    }
+    .delay-1 { animation-delay: 0.2s; }
+    .delay-2 { animation-delay: 0.4s; }
+    .delay-3 { animation-delay: 0.6s; }
+    .delay-4 { animation-delay: 0.8s; }
+    .delay-5 { animation-delay: 1.0s; }
+    .delay-6 { animation-delay: 1.2s; }
+
+    /* ========== HERO SECTION ========== */
+    .hero-bg {
+      background: linear-gradient(160deg, #0C2342 0%, #4B6E8C 40%, #3A5A74 70%, #0C2342 100%);
+      position: relative; overflow: hidden;
+    }
+    .hero-bg::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(circle at 20% 50%, rgba(255,255,255,0.05) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(255,255,255,0.08) 0%, transparent 40%);
+    }
+
+    .geo-pattern {
+      position: absolute;
+      border: 2px solid rgba(255,255,255,0.08);
+      border-radius: 12px;
+      animation: gentleSpin 30s linear infinite;
+    }
+
+    /* ========== CARD PREVIEW ========== */
+    .card-preview-wrapper {
+      position: relative;
+      perspective: 1200px;
+    }
+    .card-preview {
+      transition: transform 0.5s ease;
+      transform-style: preserve-3d;
+    }
+    .card-preview:hover {
+      transform: rotateY(-3deg) rotateX(2deg) scale(1.02);
+    }
+    .card-shadow {
+      filter: drop-shadow(0 25px 50px rgba(0,0,0,0.15));
+    }
+
+    /* ========== INPUT SECTION ========== */
+    .input-glow {
+      position: relative;
+    }
+    .input-glow::after {
+      content: '';
+      position: absolute;
+      inset: -2px; border-radius: 14px;
+      background: linear-gradient(135deg, #0C2342, #4B6E8C, #0C2342);
+      background-size: 300% 300%;
+      animation: shimmer 4s ease infinite;
+      z-index: -1;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .input-glow:focus-within::after {
+      opacity: 1;
+    }
+
+    /* ========== BUTTON ========== */
+    .btn-generate {
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+    .btn-generate::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+      transform: translateX(-100%);
+      transition: transform 0.5s;
+    }
+    .btn-generate:hover::before {
+      transform: translateX(100%);
+    }
+    .btn-generate:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(12,35,66,0.4);
+    }
+    .btn-generate:active {
+      transform: translateY(0);
+    }
+
+    /* ========== LOADER ========== */
+    .loader-overlay {
+      position: fixed; inset: 0; z-index: 8000;
+      display: none; align-items: center; justify-content: center;
+      background: rgba(0,0,0,0.5);
+      backdrop-filter: blur(8px);
+    }
+    .loader-overlay.active {
+      display: flex;
+    }
+    .loader-card {
+      background: white; border-radius: 20px;
+      padding: 3rem 2.5rem; text-align: center;
+      animation: scaleIn 0.4s ease;
+      max-width: 340px; width: 90%;
+    }
+    .spinner {
+      width: 56px; height: 56px;
+      border: 4px solid #e5e7eb;
+      border-top-color: #4B6E8C;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin: 0 auto 1.2rem;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* ========== FOOTER ========== */
+    footer {
+      background: linear-gradient(135deg, #0C2342, #4B6E8C);
+    }
+
+    /* ========== DECORATIVE STARS ========== */
+    .star {
+      position: absolute;
+      width: 4px; height: 4px;
+      background: rgba(255,255,255,0.4);
+      border-radius: 50%;
+      animation: twinkle 3s ease-in-out infinite;
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.2; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.5); }
+    }
+
+    /* ========== SCROLL ANIMATIONS ========== */
+    .reveal {
+      opacity: 0; transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1; transform: translateY(0);
+    }
+
+    /* ========== RESPONSIVE ========== */
+    @media (max-width: 640px) {
+      .splash-text { font-size: 1.4rem; }
+      .splash-icon { width: 90px; height: 90px; }
+    }
+  </style>
+</head>
+<body class="font-cairo text-gray-800 antialiased">
+
+  <div id="fileProtocolWarning" class="hidden fixed top-0 left-0 right-0 z-[10000] bg-amber-500 text-amber-950 px-4 py-3 text-center text-sm font-semibold shadow-lg">
+    لتعمل البطاقة يجب تشغيل الموقع عبر خادم محلي وليس بفتح الملف مباشرة.
+    <span class="block mt-1 font-normal text-xs">من مجلد المشروع: <code class="bg-black/10 px-2 py-0.5 rounded" dir="ltr">npm start</code> ثم افتح <code class="bg-black/10 px-2 py-0.5 rounded" dir="ltr">http://localhost:3000</code></span>
+  </div>
+
+  <!-- ==================== SPLASH SCREEN ==================== -->
+  <div id="splash">
+    <div class="star" style="top:10%;left:15%;animation-delay:0s"></div>
+    <div class="star" style="top:25%;left:80%;animation-delay:0.8s"></div>
+    <div class="star" style="top:60%;left:10%;animation-delay:1.5s"></div>
+    <div class="star" style="top:75%;left:70%;animation-delay:0.3s"></div>
+    <div class="star" style="top:40%;left:50%;animation-delay:2s"></div>
+    <div class="star" style="top:85%;left:35%;animation-delay:1.2s"></div>
+
+    <div style="animation:splashPulse 1.5s ease-in-out infinite">
+      <img src="images/شعار مدينة الملك سلمان الطبية عريض ابيض.png" alt="مدينة الملك سلمان الطبية" class="h-20 sm:h-24 w-auto object-contain p-2" />
+    </div>
+    <div class="splash-text">أنشئ بطاقة تهنئتك</div>
+    <div class="splash-subtext">بمناسبة عيد الأضحى المبارك وموسم الحج</div>
+    <div class="splash-loader">
+      <div class="splash-loader-bar"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main id="mainContent" style="opacity:0; transition: opacity 0.8s ease 0.3s;">
+
+    <!-- ========== HERO SECTION ========== -->
+    <section class="hero-bg min-h-[55vh] sm:min-h-[60vh] lg:min-h-[65vh] flex items-center relative overflow-hidden">
+      <div class="geo-pattern w-32 h-32 top-10 left-[-40px] absolute" style="animation-duration:25s"></div>
+      <div class="geo-pattern w-48 h-48 bottom-[-20px] right-[-30px] absolute" style="animation-duration:35s; animation-direction:reverse"></div>
+      <div class="geo-pattern w-20 h-20 top-[30%] right-[15%] absolute" style="animation-duration:20s"></div>
+
+      <div class="star" style="top:15%;left:25%;animation-delay:0.5s"></div>
+      <div class="star" style="top:35%;left:75%;animation-delay:1.3s"></div>
+      <div class="star" style="top:70%;left:20%;animation-delay:0.9s"></div>
+      <div class="star" style="top:55%;left:85%;animation-delay:1.8s"></div>
+      <div class="star" style="top:80%;left:55%;animation-delay:0.2s"></div>
+
+      <div id="heroParticles" class="absolute inset-0 overflow-hidden pointer-events-none"></div>
+
+      <div class="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10 py-12 sm:py-16">
+        <div class="text-center max-w-3xl mx-auto">
+          <div class="anim-fade-up flex items-center justify-center mb-6">
+            <img src="images/شعار مدينة الملك سلمان الطبية عريض ابيض.png" alt="مدينة الملك سلمان الطبية" class="h-14 sm:h-20 md:h-24 w-auto object-contain" />
+          </div>
+
+          <h1 class="anim-fade-up delay-2 text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-white leading-tight mb-4">
+            أنشئ بطاقة
+            <span class="block mt-1 pb-2" style="background: linear-gradient(90deg, #ffffff, #8ab0cc, #ffffff); background-size: 200% auto; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: shimmer 3s linear infinite;">
+              التهنئة لعيد الأضحى المبارك
+            </span>
+          </h1>
+
+          <p class="anim-fade-up delay-3 text-white/80 text-base sm:text-lg md:text-xl max-w-2xl mx-auto leading-relaxed mb-8">
+            تقبّل الله طاعاتكم، وأدخل اسمك لإنشاء بطاقة تهنئة احترافية بمناسبة عيد الأضحى المبارك وموسم الحج، جاهزة للمشاركة مع أحبابكم في ثوانٍ معدودة
+          </p>
+
+          <div class="anim-fade-up delay-4" style="animation: float 2.5s ease-in-out infinite;">
+            <svg class="w-8 h-8 mx-auto text-white/50" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="absolute bottom-0 left-0 w-full overflow-hidden leading-none">
+        <svg class="relative block w-full" style="height:60px" viewBox="0 0 1200 120" preserveAspectRatio="none">
+          <path d="M0,60 C200,120 400,0 600,60 C800,120 1000,0 1200,60 L1200,120 L0,120 Z" fill="#E5ECEF"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- ========== CARD GENERATION SECTION ========== -->
+    <section id="generateSection" class="py-12 sm:py-16 lg:py-20 bg-[#E5ECEF]">
+      <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+
+        <div class="text-center mb-10 sm:mb-14 reveal">
+          <div class="inline-flex items-center gap-2 bg-primary/10 rounded-full px-4 py-1.5 mb-4">
+            <div class="w-2 h-2 bg-primary rounded-full animate-pulse"></div>
+            <span class="text-primary text-sm font-semibold">خطوة واحدة فقط</span>
+          </div>
+          <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-gray-800 mb-3">
+            أنشئ بطاقتك الآن
+          </h2>
+          <p class="text-gray-500 text-sm sm:text-base max-w-lg mx-auto">
+            أدخل اسمك في الحقل أدناه واضغط على زر الإنشاء لتصلك بطاقة تهنئة بعيد الأضحى المبارك
+          </p>
+        </div>
+
+        <div class="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+
+          <div class="order-2 lg:order-1 reveal">
+            <div class="card-preview-wrapper flex justify-center">
+              <div class="card-preview card-shadow rounded-2xl overflow-hidden bg-white max-w-[380px] w-full">
+                <div class="relative aspect-[3/4]">
+                  <img src="images/template.jpg.jpeg" alt="قالب بطاقة التهنئة لعيد الأضحى" class="w-full h-full object-cover" />
+                  <div class="absolute bottom-[28.5%] left-[-9%] w-[55%]">
+                    <p id="previewName" dir="rtl" class="font-bold text-xs sm:text-sm transition-all duration-300 text-right w-full" style="font-family: 'Cairo', sans-serif; color: #0C2342; opacity: 0.4;">
+                      اسمك هنا
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="order-1 lg:order-2 reveal">
+            <div class="bg-white rounded-2xl shadow-lg shadow-gray-200/50 p-6 sm:p-8 border border-gray-100">
+              <div class="flex items-center gap-3 mb-6">
+                <div>
+                  <h3 class="font-bold text-gray-800">أدخل اسمك</h3>
+                  <p class="text-gray-400 text-xs">سيظهر على بطاقة التهنئة</p>
+                </div>
+              </div>
+
+              <div class="input-glow mb-6">
+                <label for="nameInput" class="block text-sm font-semibold text-gray-600 mb-2">
+                  الاسم الكامل
+                </label>
+                <input
+                  type="text"
+                  id="nameInput"
+                  dir="rtl"
+                  maxlength="50"
+                  placeholder="مثال: محمد أحمد"
+                  autocomplete="off"
+                  class="w-full px-5 py-4 rounded-xl border-2 border-gray-200 focus:border-primary focus:outline-none text-lg font-semibold text-gray-700 placeholder-gray-300 transition-colors duration-300 bg-gray-50/50"
+                />
+                <p class="text-xs text-gray-400 mt-2 flex items-center gap-1">
+                  <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"/></svg>
+                  سيظهر الاسم على البطاقة كما أدخلته
+                </p>
+              </div>
+
+              <button
+                id="generateBtn"
+                onclick="handleGenerate()"
+                class="btn-generate w-full py-4 px-6 rounded-xl bg-gradient-to-l from-primary to-primary-dark text-white font-bold text-lg flex items-center justify-center gap-3 disabled:opacity-50 disabled:cursor-not-allowed"
+                disabled
+              >
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                </svg>
+                إنشاء بطاقة التهنئة
+              </button>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== HOW IT WORKS ========== -->
+    <section class="py-12 sm:py-16 bg-white">
+      <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-10 reveal">
+          <h2 class="text-2xl sm:text-3xl font-bold text-gray-800 mb-2">كيف يعمل؟</h2>
+          <p class="text-gray-400 text-sm">ثلاث خطوات بسيطة لإرسال أجمل التهاني</p>
+        </div>
+
+        <div class="max-w-4xl mx-auto grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-8">
+          <div class="reveal text-center group">
+            <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-primary/10 flex items-center justify-center group-hover:bg-primary group-hover:scale-110 transition-all duration-300">
+              <svg class="w-7 h-7 text-primary group-hover:text-white transition-colors" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/>
+              </svg>
+            </div>
+            <h3 class="font-bold text-gray-700 mb-1">أدخل اسمك</h3>
+            <p class="text-xs text-gray-400">اكتب الاسم المراد وضعه على بطاقة التهنئة</p>
+          </div>
+
+          <div class="reveal text-center group" style="transition-delay:0.15s">
+            <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gold/10 flex items-center justify-center group-hover:bg-gold group-hover:scale-110 transition-all duration-300">
+              <svg class="w-7 h-7 text-gold group-hover:text-white transition-colors" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+              </svg>
+            </div>
+            <h3 class="font-bold text-gray-700 mb-1">إنشاء فوري</h3>
+            <p class="text-xs text-gray-400">نقوم بتجهيز بطاقة عيد الأضحى في ثوانٍ معدودة</p>
+          </div>
+
+          <div class="reveal text-center group" style="transition-delay:0.3s">
+            <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-primary/10 flex items-center justify-center group-hover:bg-primary group-hover:scale-110 transition-all duration-300">
+              <svg class="w-7 h-7 text-primary group-hover:text-white transition-colors" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+              </svg>
+            </div>
+            <h3 class="font-bold text-gray-700 mb-1">تحميل ومشاركة</h3>
+            <p class="text-xs text-gray-400">حمّل البطاقة وشاركها مع أحبابك بمناسبة العيد والحج</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== LOADER OVERLAY ==================== -->
+  <div id="loaderOverlay" class="loader-overlay">
+    <div class="loader-card">
+      <div class="spinner"></div>
+      <h3 class="text-lg font-bold text-gray-700 mb-1">جاري إنشاء بطاقة التهنئة...</h3>
+      <p class="text-sm text-gray-400">يرجى الانتظار لحظات</p>
+    </div>
+  </div>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="py-6 text-center">
+    <div class="container mx-auto px-4">
+      <p class="text-white/70 text-sm">
+        جميع الحقوق محفوظة &copy; <span id="footerYear"></span>
+        &mdash; <span class="text-gold-light font-semibold">مدينة الملك سلمان الطبية</span>
+      </p>
+      <p class="text-white/50 text-xs mt-2">كل عام وأنتم بخير — تقبّل الله منا ومنكم صالح الأعمال</p>
+    </div>
+  </footer>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    const isFileProtocol = window.location.protocol === 'file:';
+
+    function requiresLocalServer() {
+      return isFileProtocol;
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('footerYear').textContent = new Date().getFullYear();
+
+      if (requiresLocalServer()) {
+        document.getElementById('fileProtocolWarning').classList.remove('hidden');
+        generateBtn.disabled = true;
+        generateBtn.title = 'شغّل الموقع عبر npm start';
+      }
+
+      setTimeout(() => {
+        const splash = document.getElementById('splash');
+        splash.classList.add('hide');
+        document.getElementById('mainContent').style.opacity = '1';
+        setTimeout(() => splash.remove(), 800);
+      }, 3600);
+
+      createParticles();
+      setupScrollReveal();
+    });
+
+    function createParticles() {
+      const container = document.getElementById('heroParticles');
+      if (!container) return;
+
+      const colors = ['rgba(255,255,255,0.3)', 'rgba(75,110,140,0.4)', 'rgba(255,255,255,0.15)'];
+      for (let i = 0; i < 20; i++) {
+        const p = document.createElement('div');
+        p.className = 'particle';
+        const size = Math.random() * 6 + 2;
+        p.style.cssText = `
+          width: ${size}px; height: ${size}px;
+          background: ${colors[Math.floor(Math.random() * colors.length)]};
+          left: ${Math.random() * 100}%;
+          bottom: -10px;
+          animation-duration: ${Math.random() * 8 + 6}s;
+          animation-delay: ${Math.random() * 5}s;
+        `;
+        container.appendChild(p);
+      }
+    }
+
+    function setupScrollReveal() {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+            }
+          });
+        },
+        { threshold: 0.15, rootMargin: '0px 0px -50px 0px' }
+      );
+
+      document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+    }
+
+    const nameInput = document.getElementById('nameInput');
+    const generateBtn = document.getElementById('generateBtn');
+    const previewName = document.getElementById('previewName');
+
+    nameInput.addEventListener('input', (e) => {
+      const val = e.target.value.trim();
+      generateBtn.disabled = val.length === 0;
+      previewName.textContent = val || 'اسمك هنا';
+      previewName.style.opacity = val ? '1' : '0.4';
+    });
+
+    nameInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && !generateBtn.disabled) {
+        handleGenerate();
+      }
+    });
+
+    function handleGenerate() {
+      const name = nameInput.value.trim();
+      if (!name) return;
+
+      if (requiresLocalServer()) {
+        showToast('افتح الموقع عبر http://localhost:3000 وليس بفتح index.html مباشرة (شغّل: npm start)');
+        return;
+      }
+
+      const loader = document.getElementById('loaderOverlay');
+      loader.classList.add('active');
+
+      const img = new Image();
+      img.onload = function () {
+        const CANVAS_W = img.naturalWidth;
+        const CANVAS_H = img.naturalHeight;
+
+        const canvas = document.createElement('canvas');
+        canvas.width = CANVAS_W;
+        canvas.height = CANVAS_H;
+        const ctx = canvas.getContext('2d');
+
+        ctx.drawImage(img, 0, 0, CANVAS_W, CANVAS_H);
+
+        // يطابق المعاينة: bottom-[29.5%] left-[-9%] w-[55%]
+        const textLeft = CANVAS_W * -0.09;
+        const textWidth = CANVAS_W * 0.55;
+        const textRight = textLeft + textWidth;
+        const nameY = Math.round(CANVAS_H * (1 - 0.290));
+        const maxWidth = textWidth;
+
+        let fontSize = 145;
+        ctx.font = `bold ${fontSize}px 'Cairo', 'Tajawal', sans-serif`;
+        ctx.direction = 'rtl';
+        ctx.textAlign = 'right';
+        ctx.textBaseline = 'bottom';
+
+        while (ctx.measureText(name).width > maxWidth && fontSize > 50) {
+          fontSize -= 4;
+          ctx.font = `bold ${fontSize}px 'Cairo', 'Tajawal', sans-serif`;
+        }
+
+        ctx.fillStyle = '#0C2342';
+        ctx.fillText(name, textRight, nameY);
+
+        try {
+          canvas.toBlob(function (blob) {
+            loader.classList.remove('active');
+            if (!blob) {
+              showToast('حدث خطأ أثناء إنشاء البطاقة');
+              return;
+            }
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = name + '_بطاقة_تهنئة_عيد_الأضحى.png';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast('تم تحميل بطاقة التهنئة بنجاح!');
+            trackCreation(name);
+          }, 'image/png', 1.0);
+        } catch (err) {
+          loader.classList.remove('active');
+          showToast('المتصفح منع التصدير. شغّل الموقع عبر npm start ثم افتح localhost');
+          console.error(err);
+        }
+      };
+
+      img.onerror = function () {
+        loader.classList.remove('active');
+        const msg = requiresLocalServer()
+          ? 'لا يمكن تحميل القالب من file:// — استخدم npm start'
+          : 'حدث خطأ في تحميل قالب البطاقة';
+        showToast(msg);
+      };
+
+      img.src = 'images/template.jpg.jpeg';
+    }
+
+    function trackCreation(name) {
+      try {
+        const ua = navigator.userAgent;
+        const platform = /iPhone|iPad|iPod/.test(ua) ? 'iOS' : /Android/.test(ua) ? 'Android' : /Win/.test(ua) ? 'Windows' : /Mac/.test(ua) ? 'Mac' : 'Other';
+        const browser = /Edg/.test(ua) ? 'Edge' : /Chrome/.test(ua) ? 'Chrome' : /Safari/.test(ua) ? 'Safari' : /Firefox/.test(ua) ? 'Firefox' : 'Other';
+        const lang = navigator.language || '';
+        const screen = `${window.screen.width}x${window.screen.height}`;
+
+        window.ls('setUserId', name);
+        window.ls('track', {
+          channel: 'cards',
+          event: 'Card Created',
+          description: `${name} | عيد الأضحى | ${platform} | ${browser} | ${screen} | ${lang}`,
+          icon: '🕌',
+          notify: true,
+          tags: {
+            name: name,
+            occasion: 'Eid Al-Adha',
+            device: platform,
+            browser: browser
+          }
+        });
+      } catch (error) {
+        console.error('خطأ في الاتصال بـ LogSnag:', error);
+      }
+    }
+
+    function showToast(message) {
+      const existing = document.querySelector('.toast-notification');
+      if (existing) existing.remove();
+
+      const toast = document.createElement('div');
+      toast.className = 'toast-notification';
+      toast.style.cssText = `
+        position: fixed; bottom: 2rem; left: 50%; transform: translateX(-50%) translateY(20px);
+        background: linear-gradient(135deg, #0C2342, #4B6E8C);
+        color: white; padding: 1rem 2rem; border-radius: 12px;
+        font-size: 0.9rem; font-weight: 600; z-index: 9000;
+        box-shadow: 0 10px 30px rgba(12,35,66,0.3);
+        opacity: 0; transition: all 0.4s ease;
+        font-family: 'Cairo', sans-serif;
+      `;
+      toast.textContent = message;
+      document.body.appendChild(toast);
+
+      requestAnimationFrame(() => {
+        toast.style.opacity = '1';
+        toast.style.transform = 'translateX(-50%) translateY(0)';
+      });
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateX(-50%) translateY(20px)';
+        setTimeout(() => toast.remove(), 400);
+      }, 3000);
+    }
+  </script>
+</body>
+</html>
